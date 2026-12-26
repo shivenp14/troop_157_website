@@ -265,6 +265,10 @@ button:focus-visible {
   margin: 0.25rem 0;
 }
 
+.site-footer a {
+  color: inherit;
+}
+
 /* 10. Phone and tablet layout */
 @media (max-width: 760px) {
   .site-header {
