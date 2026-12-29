@@ -1,100 +1,39 @@
 # Troop 157 Website
 
-This is a small website that scouts can build together. It uses plain HTML,
-CSS, and JavaScript so each part can be learned separately.
+The Woodland website uses HTML, CSS, and JavaScript. The public pages are hosted
+on GitHub Pages. Troop leaders can manage events, announcements, and visiting
+information through the **Admin sign-in** link in the footer.
 
-## Team Workflow Guide
+## Run locally
 
-Read the [Git branches, commands, task assignment, and learning resources guide](https://docs.google.com/document/d/1143kFEq-XCs4Jw5m1fIkOLPvGM9nk5rPW998a8cHBJU/edit?usp=sharing) before starting a task. It explains how to manage branches, use the project commands, handle assigned work, and find resources for learning.
-
-## Start Here
-
-You need [Node.js](https://nodejs.org/) installed on your computer. Ask an
-adult or project leader for help if it is not installed.
-
-1. Open this folder in a code editor.
-2. Open the editor's terminal.
-3. Install the project tools (only needed the first time):
-
-   ```bash
-   npm install
-   ```
-
-4. Start the website:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Hold `Command` (Mac) or `Ctrl` (Windows), then click the local link shown
-   in the terminal. It is usually `http://localhost:5173`.
-6. Press `Ctrl+C` in the terminal when you are finished.
-
-If setup does not work, copy the terminal's error message and show it to the
-project leader. Error messages are clues; you have not broken the project.
-
-## Where Do I Make Changes?
-
-| What you want to change | File to open |
-| --- | --- |
-| Home page words | `index.html` |
-| Events page words | `events.html` |
-| Announcements page words | `announcements.html` |
-| Contact page words | `contact.html` |
-| Events and announcements shown by JavaScript | `scripts/content.js` |
-| Colors, spacing, and layout | `styles/main.css` |
-| Menu or list behavior | `scripts/main.js` or `scripts/content-list.js` |
-
-Most scouts should start with an HTML page or `scripts/content.js`. Ask the
-project leader before changing shared styles or behavior because those changes
-can affect every page.
-
-## Project Map
-
-```text
-troop_157_website/
-├── index.html                 Home page
-├── events.html                Events page
-├── announcements.html         Announcements page
-├── contact.html               Contact page
-├── assets/                    Approved images and documents
-├── scripts/
-│   ├── content.js             Easy-to-edit site updates
-│   ├── content-list.js        Builds event and announcement cards
-│   └── main.js                Starts shared page features
-├── styles/
-│   └── main.css               Styles shared by every page
-├── docs/                      Project plans
-├── CONTRIBUTING.md            Safe editing and review steps
-└── package.json               Project commands
-```
-
-## Before You Share Your Work
-
-Run this command:
+Use Node.js 24.
 
 ```bash
-npm run check
+npm ci
+npm run dev
 ```
 
-It checks the JavaScript and makes a production copy of the website. A passing
-check ends with `built` and no red error message.
+Open the local URL printed by Vite. The public pages show their empty states
+when Firebase is unconfigured. See the [deployment guide](docs/deployment.md)
+to run the full site with the Firebase emulators.
 
-## Useful Commands
+## Find your way around
 
-- `npm run dev` starts the editable website.
-- `npm run check` checks all code and builds the site.
-- `npm run build` creates the production `dist/` folder.
-- `npm run preview` previews the production build.
+| Area | Files |
+| --- | --- |
+| Public pages | `index.html`, `events.html`, `announcements.html`, `contact.html` |
+| Admin site | `admin.html`, `scripts/admin*.js`, `styles/admin.css` |
+| Shared layout and typography | `styles/main.css` |
+| Calendar and public content | `scripts/calendar.js`, `scripts/dates.js`, `scripts/public-data.js` |
+| Content validation and database access | `scripts/content.js`, `firestore.rules`, `firestore.indexes.json` |
 
-## Safety Rules
+Run `npm run check` to test shared logic and build the static site in `dist/`.
+Use `npm run preview` to serve that production build locally. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for review and privacy guidelines.
+The [team workflow guide](https://docs.google.com/document/d/1143kFEq-XCs4Jw5m1fIkOLPvGM9nk5rPW998a8cHBJU/edit?usp=sharing)
+covers branch setup, assignments, and learning resources.
 
-- Do not publish a scout's last name, personal email, phone number, home
-  address, school, or private event location.
-- Use only photos and documents approved for public use.
-- Give every image useful `alt` text that describes what is visible.
-- Get peer, project-lead, and adult review before publishing.
-
-The current site intentionally contains placeholders. Replace a placeholder
-only when approved content is ready. A secure admin system is a later project;
-never put a password in these files.
+Adults approve public content before publishing it. Keep youth names and
+personal contact details, home addresses, school information, private
+locations, and member-only documents off the public site. Use a
+troop-controlled email address for visiting inquiries.
