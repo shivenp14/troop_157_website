@@ -11,11 +11,12 @@ test("the production build works with no configuration and the public header fit
   const requests = [];
   page.on("request", (request) => requests.push(request.url()));
   await page.goto(plainSite);
-  await expect(page.getByRole("heading", { name: "Troop updates" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Welcome to Troop 157" })).toBeVisible();
+  await expect(page.getByText(/We’re a Scouts BSA troop that explores the outdoors/)).toBeVisible();
   await expect(page.getByText("No announcements right now.")).toBeVisible();
   await expect(page.getByText("No upcoming events are posted right now.", { exact: true })).toBeVisible();
   const banner = page.locator(".woodland-banner");
-  await expect(banner).toHaveCSS("height", "82px");
+  await expect(banner).toHaveCSS("height", "139px");
   const imageUrl = await banner.evaluate((node) => getComputedStyle(node).backgroundImage.match(/url\("([^"]+)/)?.[1]);
   expect((await page.request.get(imageUrl)).ok()).toBe(true);
   const loadedFonts = await page.evaluate(async () => {
@@ -26,10 +27,11 @@ test("the production build works with no configuration and the public header fit
   await page.screenshot({ path: testInfo.outputPath("home-desktop.png"), fullPage: true });
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(banner).toHaveCSS("height", "69px");
+  await expect(banner).toHaveCSS("height", "104px");
   await expect(page.getByRole("navigation").getByRole("link", { name: "Visit & contact" })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("home-phone.png"), fullPage: true });
   await page.getByRole("link", { name: "Calendar", exact: true }).click();
+  await expect(banner).toHaveCSS("height", "104px");
   await expect(page.getByRole("button", { name: "Agenda", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { name: "Upcoming events" })).toBeVisible();
   await page.getByRole("button", { name: "Month", exact: true }).click();

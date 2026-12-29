@@ -69,8 +69,6 @@ h3 { font-size: 18px; letter-spacing: -.025em; }
   background: var(--shade), url("../assets/images/woodland-banner.jpg") right 68% / max(100%, 810px) auto no-repeat, #10372d;
 }
 .woodland-banner .wrap { height: 100%; display: flex; align-items: center; }
-[data-page="home"] .woodland-banner { height: 82px; background-position: center, right 66%; }
-[data-page="home"] .wordmark span { font-size: 9px; letter-spacing: .17em; margin-top: 6px; }
 .site-nav { border-bottom: 1px solid #d6d7c9; }
 .nav-inner { display: flex; flex-wrap: wrap; align-items: stretch; gap: 30px; }
 .nav-inner a {
@@ -95,7 +93,9 @@ h3 { font-size: 18px; letter-spacing: -.025em; }
 .public-main > h1, [data-page-content] > h1 { margin-bottom: 20px; }
 
 [data-page="home"] .public-main { padding-block: 34px 35px; }
-[data-page="home"] h1 { margin-bottom: 24px; }
+.home-intro { margin-bottom: 24px; }
+.home-intro h1 { margin-bottom: 7px; }
+.home-intro p { max-width: 60ch; }
 .home-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
@@ -261,14 +261,12 @@ h3 { font-size: 18px; letter-spacing: -.025em; }
     height: 104px;
     background-size: auto, 134% auto;
   }
-  [data-page="home"] .woodland-banner { height: 69px; background-position: center, right 70%; background-size: auto, 128% auto; }
-  [data-page="home"] .wordmark span { font-size: 8px; margin-top: 5px; }
   .nav-inner { justify-content: space-between; gap: 0 5px; }
   .nav-inner a { font-size: 13px; min-height: 45px; }
   .site-footer { font-size: 13px; }
   .footer-links { gap: 14px; margin-right: 9px; }
   .public-main, [data-page="home"] .public-main { padding-block: 22px 24px; }
-  [data-page="home"] h1 { margin-bottom: 18px; }
+  .home-intro { margin-bottom: 18px; }
   .home-grid, .public-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .home-grid { gap: 12px; }
   .home-grid h2 { margin-bottom: 8px; font-size: 16px; line-height: 1.3; }
