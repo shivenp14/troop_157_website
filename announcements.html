@@ -1,48 +1,55 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Troop 157 | Announcements</title>
-    <link rel="stylesheet" href="styles/main.css">
-    <script type="module" src="scripts/main.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="site-header">
-      <a class="site-logo" href="index.html">Troop 157</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        Menu
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Announcements | Troop 157</title>
+  <meta name="description" content="Public updates, activities, and visiting information from Troop 157.">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/main.js"></script>
+</head>
+<body class="public-site" data-page="announcements">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="woodland-banner">
+      <div class="wrap">
+        <a class="wordmark" href="index.html">Troop 157 <span>Scouts BSA</span></a>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Site navigation">
+      <div class="wrap nav-inner">
         <a href="index.html">Home</a>
-        <a href="events.html">Events</a>
-        <a href="announcements.html">Announcements</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </header>
-
-    <main id="main-content">
-      <section class="page-hero compact-hero">
-        <h1>Announcements</h1>
-        <p>Welcome to the BSA Troop 157 announcements page, your main hub for upcoming campouts, weekly meeting updates, and essential event schedules.</p>
-      </section>
-
-      <section class="content-section">
-        <div class="section-heading">
-          <h2>Current updates</h2>
-          <p id="announcement-count" hidden></p>
-        </div>
-        <div id="announcements-list" class="list-stack">
-          <p>No announcements right now. Check back for troop updates.</p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p><a href="contact.html">Contact Troop 157</a></p>
-      <p>&copy; <span data-current-year></span> Troop 157.</p>
-    </footer>
-    <script type="module" src="scripts/announcement-count.js"></script>
-  </body>
+        <a href="events.html">Calendar</a>
+        <a href="announcements.html" aria-current="page">Announcements</a>
+        <a href="contact.html">Visit &amp; contact</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap public-main" id="main-content" tabindex="-1">
+    <div data-page-content>
+      <h1>Announcements</h1>
+      <div class="public-grid">
+        <section class="panel roomy" aria-label="Troop announcements" data-announcements aria-live="polite">
+          <p>No announcements right now.</p>
+        </section>
+        <aside class="sidebar" aria-label="More troop information">
+          <section>
+            <h2>Troop calendar</h2>
+            <p>Browse upcoming and past events.</p>
+            <a href="events.html">Open calendar <span aria-hidden="true">→</span></a>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Troop 157</span>
+      <div class="footer-links">
+        <a href="contact.html">Visit &amp; contact</a>
+        <a href="admin.html">Admin sign-in</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

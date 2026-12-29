@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # Local progress notes
 PROGRESS.md
+
+# Local emulators and browser tests
+firebase-debug.log*
+firestore-debug.log*
+test-results/
+playwright-report/

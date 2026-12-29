@@ -1,49 +1,76 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Troop 157 | Events</title>
-    <link rel="stylesheet" href="styles/main.css">
-    <script type="module" src="scripts/main.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="site-header">
-      <a class="site-logo" href="index.html">Troop 157</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        Menu
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar | Troop 157</title>
+  <meta name="description" content="Public updates, activities, and visiting information from Troop 157.">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/main.js"></script>
+</head>
+<body class="public-site" data-page="calendar">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="woodland-banner">
+      <div class="wrap">
+        <a class="wordmark" href="index.html">Troop 157 <span>Scouts BSA</span></a>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Site navigation">
+      <div class="wrap nav-inner">
         <a href="index.html">Home</a>
-        <a href="events.html">Events</a>
+        <a href="events.html" aria-current="page">Calendar</a>
         <a href="announcements.html">Announcements</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </header>
-
-    <main id="main-content">
-      <section class="page-hero compact-hero">
-        <h1>Events</h1>
-        <p>Upcoming troop activities will be posted here.</p>
-      </section>
-
-      <section class="content-section">
-        <div class="section-heading">
-          <h2>Upcoming events</h2>
+        <a href="contact.html">Visit &amp; contact</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap public-main" id="main-content" tabindex="-1">
+    <div data-page-content>
+      <div class="page-heading calendar-heading">
+        <h1>Troop calendar</h1>
+        <div class="segmented" aria-label="Calendar view" role="group" data-calendar-controls hidden>
+          <button type="button" data-view="month" aria-pressed="false">Month</button>
+          <button type="button" data-view="agenda" aria-pressed="false">Agenda</button>
+          <button type="button" data-view="past" aria-pressed="false">Past events</button>
         </div>
-        <p id="event-count" hidden></p>
-        <div id="events-list" class="list-stack">
-          <p>No upcoming events are posted right now. Check back for updates.</p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p><a href="contact.html">Contact Troop 157</a></p>
-      <p>&copy; <span data-current-year></span> Troop 157.</p>
-    </footer>
-
-    <script type="module" src="scripts/event-count.js"></script>
-  </body>
+      </div>
+      <div class="public-grid">
+        <section class="panel calendar-panel" aria-labelledby="calendar-label">
+          <div class="calendar-toolbar">
+            <h2 id="calendar-label">Upcoming events</h2>
+            <div class="date-controls" role="group" aria-label="Month navigation" hidden>
+              <button class="button" type="button" data-month-step="-1" aria-label="Previous month">‹</button>
+              <button class="button" type="button" data-today>Today</button>
+              <button class="button" type="button" data-month-step="1" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div data-calendar-body><p class="calendar-message">No upcoming events are posted right now.</p></div>
+          <p class="sr-only" role="status" data-calendar-status></p>
+        </section>
+        <aside class="sidebar" aria-label="More troop information">
+          <section>
+            <h2>Announcements</h2>
+            <p data-sidebar-announcement>No announcements right now.</p>
+            <a href="announcements.html">All announcements <span aria-hidden="true">→</span></a>
+          </section>
+          <section>
+            <h2>New to Troop 157?</h2>
+            <p>Find information for families interested in visiting or joining.</p>
+            <a href="contact.html">How to visit <span aria-hidden="true">→</span></a>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Troop 157</span>
+      <div class="footer-links">
+        <a href="contact.html">Visit &amp; contact</a>
+        <a href="admin.html">Admin sign-in</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

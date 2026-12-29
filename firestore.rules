@@ -1,0 +1,127 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function googleAdult() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function admin() {
+      return googleAdult()
+        && get(/databases/$(database)/documents/adminAllowlist/$(request.auth.uid)).data.enabled == true;
+    }
+
+    function fields(data, names) {
+      return data.keys().hasAll(names) && data.keys().hasOnly(names);
+    }
+
+    function publicText(value, minimum, maximum) {
+      return value is string && value.size() >= minimum && value.size() <= maximum
+        && (minimum == 0 || value.matches('(?s).*\\S.*'));
+    }
+
+    function validId(id) {
+      return id is string && id.matches('[A-Za-z0-9_-]{1,80}');
+    }
+
+    function validDate(value) {
+      // Use ISO calendar dates so month and range comparisons are lexical and timezone independent.
+      return value is string && value.matches(
+        '([1-9][0-9]{3}-((01|03|05|07|08|10|12)-(0[1-9]|[12][0-9]|3[01])|(04|06|09|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-8]))|([1-9][0-9](0[48]|[2468][048]|[13579][26])|([2468][048]|[13579][26])00)-02-29)'
+      );
+    }
+
+    function validTime(value) {
+      return value is string && (value == '' || value.matches('([01][0-9]|2[0-3]):[0-5][0-9]'));
+    }
+
+    function published() {
+      return resource.data.status == 'published';
+    }
+
+    function validRevision(data, previous) {
+      return data.revision is int && data.revision == (previous == null ? 1 : previous.revision + 1);
+    }
+
+    function editorialFields(data, previous) {
+      return publicText(data.title, 1, 100)
+        && publicText(data.body, 1, 3000)
+        && data.updatedAt == request.time
+        && validRevision(data, previous)
+        && ((data.status == 'draft' && data.publishedAt == null)
+          || (data.status == 'published'
+            && data.publishedAt == (previous == null || previous.status == 'draft'
+              ? request.time : previous.publishedAt)));
+    }
+
+    function eventFields(data, previous) {
+      return fields(data, ['title', 'body', 'status', 'publishedAt', 'updatedAt', 'revision',
+          'startDate', 'endDate', 'startTime', 'endTime', 'location'])
+        && editorialFields(data, previous)
+        && validDate(data.startDate) && validDate(data.endDate) && data.endDate >= data.startDate
+        && validTime(data.startTime) && validTime(data.endTime)
+        && (data.endTime == '' || (data.startTime != ''
+          && (data.endDate > data.startDate || data.endTime > data.startTime)))
+        && publicText(data.location, 0, 160);
+    }
+
+    function announcementFields(data, previous) {
+      let base = ['title', 'body', 'status', 'publishedAt', 'updatedAt', 'revision'];
+      return editorialFields(data, previous)
+        && (data.status == 'published' ? fields(data, base)
+          : fields(data, base.concat(['featureOnPublish'])) && data.featureOnPublish is bool);
+    }
+
+    function noLongerFeatured(id) {
+      let path = /databases/$(database)/documents/site/featured;
+      return !existsAfter(path) || getAfter(path).data.announcementId != id;
+    }
+
+    match /adminAllowlist/{uid} {
+      // The project owner manages this collection through the Firebase console or privileged IAM.
+      allow get: if googleAdult() && request.auth.uid == uid;
+    }
+
+    match /events/{id} {
+      allow get, list: if published();
+      allow get, list: if admin();
+      allow create: if admin() && validId(id) && eventFields(request.resource.data, null);
+      allow update: if admin() && eventFields(request.resource.data, resource.data);
+      allow delete: if admin() && resource.data.status == 'draft';
+    }
+
+    match /announcements/{id} {
+      allow get, list: if published();
+      allow get, list: if admin();
+      allow create: if admin() && validId(id) && announcementFields(request.resource.data, null);
+      allow update: if admin() && announcementFields(request.resource.data, resource.data)
+        && (request.resource.data.status == 'published' || noLongerFeatured(id));
+      allow delete: if admin() && resource.data.status == 'draft' && noLongerFeatured(id);
+    }
+
+    match /site/featured {
+      allow get: if true;
+      allow create, update: if admin()
+        && fields(request.resource.data, ['announcementId'])
+        && validId(request.resource.data.announcementId)
+        && getAfter(/databases/$(database)/documents/announcements/$(request.resource.data.announcementId)).data.status == 'published';
+      allow delete: if admin();
+    }
+
+    match /site/contact {
+      allow get: if true;
+      function validContact(data, previous) {
+        return fields(data, ['email', 'visiting', 'updatedAt', 'revision'])
+        && data.updatedAt == request.time && validRevision(data, previous)
+        && publicText(data.visiting, 0, 1500)
+        && publicText(data.email, 0, 254)
+        && (data.email == '' || data.email.matches(
+          '[A-Za-z0-9._+%\\-]+@[A-Za-z0-9\\-]+(\\.[A-Za-z0-9\\-]+)*\\.[A-Za-z]{2,63}'
+        ));
+      }
+      allow create: if admin() && validContact(request.resource.data, null);
+      allow update: if admin() && validContact(request.resource.data, resource.data);
+    }
+  }
+}

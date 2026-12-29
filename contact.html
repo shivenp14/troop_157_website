@@ -1,50 +1,56 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Troop 157 | Contact</title>
-    <link rel="stylesheet" href="styles/main.css">
-    <script type="module" src="scripts/main.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="site-header">
-      <a class="site-logo" href="index.html">Troop 157</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        Menu
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visit &amp; contact | Troop 157</title>
+  <meta name="description" content="Public updates, activities, and visiting information from Troop 157.">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/main.js"></script>
+</head>
+<body class="public-site" data-page="contact">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="woodland-banner">
+      <div class="wrap">
+        <a class="wordmark" href="index.html">Troop 157 <span>Scouts BSA</span></a>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Site navigation">
+      <div class="wrap nav-inner">
         <a href="index.html">Home</a>
-        <a href="events.html">Events</a>
+        <a href="events.html">Calendar</a>
         <a href="announcements.html">Announcements</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </header>
-
-    <main id="main-content">
-      <section class="page-hero compact-hero">
-        <h1>Contact</h1>
-        <p>Information for families interested in Troop 157.</p>
+        <a href="contact.html" aria-current="page">Visit &amp; contact</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap public-main" id="main-content" tabindex="-1">
+    <h1>Visit &amp; contact</h1>
+    <div class="visit-information">
+      <section>
+        <h2>About Troop 157</h2>
+        <p>Troop 157 brings Scouts together to explore the outdoors, learn practical skills, and serve their community.</p>
       </section>
-
-      <section class="content-section">
-        <div class="two-column">
-          <article>
-            <h2>Contact Information</h2>
-            <p>A public troop email address will be added here.</p>
-          </article>
-          <article>
-            <h2>Visitor Information</h2>
-            <p>Information about visiting the troop will be posted here.</p>
-          </article>
-        </div>
+      <section>
+        <h2>Visiting the troop</h2>
+        <p class="preserve-lines" data-visit-instructions>Information about arranging a visit will be posted here.</p>
       </section>
-    </main>
-
-    <footer class="site-footer">
-      <p><a href="contact.html">Contact Troop 157</a></p>
-      <p>&copy; <span data-current-year></span> Troop 157.</p>
-    </footer>
-  </body>
+      <section>
+        <h2>Contact the troop</h2>
+        <p data-visit-email>A public troop email address will be added here.</p>
+        <div data-visit-status aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Troop 157</span>
+      <div class="footer-links">
+        <a href="contact.html">Visit &amp; contact</a>
+        <a href="admin.html">Admin sign-in</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

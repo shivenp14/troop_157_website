@@ -1,73 +1,64 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Troop 157 | Home</title>
-    <link rel="stylesheet" href="styles/main.css">
-    <script type="module" src="scripts/main.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="site-header">
-      <a class="site-logo" href="index.html">Troop 157</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        Menu
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="events.html">Events</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Troop 157</title>
+  <meta name="description" content="Public updates, activities, and visiting information from Troop 157.">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/main.js"></script>
+</head>
+<body class="public-site" data-page="home">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="woodland-banner">
+      <div class="wrap">
+        <a class="wordmark" href="index.html">Troop 157 <span>Scouts BSA</span></a>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Site navigation">
+      <div class="wrap nav-inner">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="events.html">Calendar</a>
         <a href="announcements.html">Announcements</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </header>
-
-    <main id="main-content">
-      <section class="page-hero">
-        <h1>Welcome to Troop 157</h1>
-        <p>
-          Troop 157 brings Scouts together to explore the outdoors, learn practical skills, and serve their community.
-          Check here for upcoming events and troop updates, or visit our contact page if your family is interested in joining.
-        </p>
-        <a class="button-link" href="contact.html">Contact the troop</a>
+        <a href="contact.html">Visit &amp; contact</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap public-main" id="main-content" tabindex="-1">
+    <h1>Troop updates</h1>
+    <div class="home-grid">
+      <section aria-labelledby="home-announcements">
+        <h2 id="home-announcements">Announcements</h2>
+        <div data-home-announcements aria-live="polite">
+          <p class="feature-card">No announcements right now.</p>
+        </div>
+        <a class="section-link" href="announcements.html">All announcements <span aria-hidden="true">→</span></a>
       </section>
-
-      <section class="content-section">
-        <div class="section-heading">
-          <h2>Explore Troop 157</h2>
+      <section aria-labelledby="home-events">
+        <h2 id="home-events">Upcoming events</h2>
+        <div class="event-card" data-home-events aria-live="polite">
+          <p>No upcoming events are posted right now.</p>
         </div>
-        <div class="card-grid">
-          <article class="card">
-            <h3>Events</h3>
-            <p>See what’s coming up for the troop.</p>
-            <a href="events.html">View events</a>
-          </article>
-          <article class="card">
-            <h3>Announcements</h3>
-            <p>Read the latest troop updates.</p>
-            <a href="announcements.html">View announcements</a>
-          </article>
-          <article class="card">
-            <h3>Contact</h3>
-            <p>Find information about getting in touch or visiting.</p>
-            <a href="contact.html">View contact page</a>
-          </article>
-        </div>
+        <a class="section-link" href="events.html">Full calendar <span aria-hidden="true">→</span></a>
       </section>
-
-      <section class="content-section section-muted">
-        <div class="section-heading">
-          <h2>Latest announcement</h2>
-        </div>
-        <div id="home-announcement-preview" class="placeholder-box">
-          <p>No announcements right now. Check back for troop updates.</p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p><a href="contact.html">Contact Troop 157</a></p>
-      <p>&copy; <span data-current-year></span> Troop 157.</p>
-    </footer>
-  </body>
+    </div>
+    <section class="home-visit">
+      <div>
+        <h2>New to Troop 157?</h2>
+        <p>Find out how to visit or contact the troop.</p>
+      </div>
+      <a class="section-link" href="contact.html">Visit &amp; contact <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Troop 157</span>
+      <div class="footer-links">
+        <a href="contact.html">Visit &amp; contact</a>
+        <a href="admin.html">Admin sign-in</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>
